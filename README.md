@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website — Escritório de Advocacia (v2)
 
-## Getting Started
+Site institucional para escritório de advocacia brasileiro. Segunda iteração do projeto, com foco em prova social (marquee de estatísticas), vitrine de áreas de atuação e blog de artigos jurídicos.
 
-First, run the development server:
+**Demo:** https://website-lawfirm-v2.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Stack
+
+- **Next.js 16** (App Router) + **React 19**
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion** — animações de entrada e transições de seção
+- **lucide-react** — ícones
+- Deploy em **Vercel**
+
+## O que o projeto demonstra
+
+- Rotas dinâmicas com App Router: áreas de atuação (`/areas/[slug]`) e artigos (`/artigos/[slug]`)
+- Composição por seções desacopladas (Hero, Sobre, vitrine de áreas, prévia de advogados, marquee de estatísticas, CTA de contato)
+- Página de listagem de advogados e de contato dedicadas
+- Botão flutuante de WhatsApp para conversão
+- Layout responsivo e animado, com identidade sóbria adequada ao setor jurídico
+
+## Estrutura
+
+```
+app/
+  page.tsx            # home
+  advogados/          # equipe
+  areas/[slug]/       # áreas de atuação (rota dinâmica)
+  artigos/            # blog + artigos/[slug]
+  contato/
+components/
+  layout/             # Navbar, Footer
+  sections/           # Hero, Sobre, AreasShowcase, AdvogadosPreview, Artigos, StatsMarquee, ContatoCta
+  WhatsAppFab.tsx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rodando localmente
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+# http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Projeto de portfólio — desenvolvimento front-end com Next.js.*
